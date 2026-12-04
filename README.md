@@ -8,7 +8,9 @@ App di supporto al Referente IA per l'applicazione della **Procedura n. 12 "Util
 
 | Sezione | Riferimento procedura |
 |---|---|
-| Cruscotto: azioni aperte e scadenze | 4.2 b, 4.7, §5 |
+| Cruscotto: azioni aperte, scadenze e agenda dei prossimi 14 giorni | 4.2 b, 4.7, §5 |
+| Attività: to-do list con priorità, responsabili e scadenze, suggerite dal cruscotto | — |
+| Calendario mensile con esportazione in Outlook (.ics) | — |
 | Registro dei sistemi di IA | Allegato A, 4.2 |
 | Richieste di nuovi sistemi, con controllo della separazione dei ruoli | Allegato B, §3, 4.3 |
 | Classificazione orientativa del rischio | Reg. (UE) 2024/1689, 4.2 c |

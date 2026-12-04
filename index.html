@@ -42,7 +42,7 @@ pre,.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text
 </style>
 <div class="row"><div><h1>Referente IA<span>.</span></h1><div class="sub">Bonera S.p.A. · Procedura n. 12 — Utilizzo strumenti di intelligenza artificiale (D.Lgs. 231/2001)</div></div><div id="sync">Caricamento…</div></div>
 <nav id="nav" aria-label="Sezioni">
-<a href="#cruscotto">Cruscotto</a><a href="#registro">Registro (All. A)</a><a href="#richieste">Richieste (All. B)</a><a href="#classifica">Classifica rischio</a><a href="#segnalazioni">Segnalazioni e OdV</a><a href="#formazione">Formazione</a><a href="#report">Report annuale</a><a href="#procedura">Procedura</a><a href="#impostazioni">Impostazioni</a>
+<a href="#cruscotto">Cruscotto</a><a href="#attivita">Attività</a><a href="#calendario">Calendario</a><a href="#registro">Registro (All. A)</a><a href="#richieste">Richieste (All. B)</a><a href="#classifica">Classifica rischio</a><a href="#segnalazioni">Segnalazioni e OdV</a><a href="#formazione">Formazione</a><a href="#report">Report annuale</a><a href="#procedura">Procedura</a><a href="#impostazioni">Impostazioni</a>
 </nav>
 </header>
 <style data-k>
@@ -86,12 +86,46 @@ fieldset{border:0;border-top:1px solid var(--line);padding:12px 0 4px;margin:16p
 .dact{display:flex;gap:8px;margin-top:16px;position:sticky;bottom:0;background:var(--bg);padding:12px 0}.err{color:var(--redt);font-weight:600;min-height:1em}.delrow{margin:8px 0 4px;text-align:right}
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:#0b0d0e;color:#fff;padding:12px 18px;border-radius:8px;max-width:min(560px,92vw);transition:.25s;pointer-events:none;z-index:10}#toast.on{opacity:1;transform:translate(-50%,0)}
 @media(max-width:860px){.dash,.cl,.proc{grid-template-columns:minmax(0,1fr)}.res{position:static}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.intodo{display:inline-block;margin-left:6px;font-size:12.5px;font-weight:600;color:var(--ok);text-decoration:none;white-space:nowrap}
+.ag{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:15px}.ag b{font-weight:600;white-space:nowrap}
+.ag span{border-left:3px solid var(--mute);padding-left:8px}
+.katt{--c:var(--ink)}.kdone{--c:var(--line)}.ksca{--c:var(--red)}.kev{--c:var(--amb)}.kfor{--c:var(--ok)}.kseg{--c:var(--redt)}.kaut{--c:var(--mute)}
+.ag span[class^=k]{border-color:var(--c)}
+.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:8px;width:max-content;max-width:100%;overflow-x:auto;margin-bottom:8px}
+.seg button{background:transparent;color:var(--ink);border:0;min-height:40px;font-weight:500}.seg button.on{background:var(--bg);font-weight:600;box-shadow:0 1px 3px rgb(0 0 0/.15)}
+.gh{margin:22px 0 6px;font-size:17px}.gh.warn{color:var(--redt)}
+.tl{list-style:none;margin:0;padding:0}
+.tk{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}
+.cb{display:grid;place-items:center;width:44px;height:44px;margin:-8px 0 -8px -8px;cursor:pointer}.cb input{width:22px;height:22px;min-height:0;accent-color:var(--ink);cursor:pointer}
+.tb b{font-weight:600}.tm{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mute);margin-top:3px}.tn{margin:6px 0 0;font-size:14px;color:var(--mute);white-space:pre-line}
+.fatto .tb b{text-decoration:line-through;color:var(--mute)}
+.pr{font-weight:600}.pr.p0{color:var(--redt)}.pr.p1{color:var(--amb)}
+.sd{width:12px;height:12px;border-radius:50%;margin-top:6px;background:var(--amb)}.sd.r{background:var(--red)}
+.cap::first-letter{text-transform:uppercase}
+.calw{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);gap:22px;align-items:start}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.wd{font-size:13px;color:var(--mute);font-weight:600;padding:6px 8px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--soft)}
+.day{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:2px;min-height:96px;padding:6px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;overflow:hidden;font-size:15px}
+.day:hover{background:var(--soft)}.day:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.day.out{background:var(--soft);opacity:.45;cursor:default}
+.dn{font-weight:600;font-size:14px;width:28px;height:28px;display:grid;place-items:center;border-radius:50%}
+.tod .dn{background:var(--red);color:#fff}.day.sel{box-shadow:inset 0 0 0 2px var(--ink)}
+.ci{display:block;font-size:12px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--c);padding-left:4px}
+.ci.kdone{text-decoration:line-through;color:var(--mute)}.more{font-size:12px;color:var(--mute)}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px;color:var(--mute)}.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:6px}
+.dayp{background:var(--panel);border-radius:10px;padding:18px}.dayp h3{margin-bottom:8px}.dayp .acts{margin:10px 0 4px}.nxh{margin-top:22px!important;font-size:16px}
+.il{list-style:none;margin:0;padding:0}.it{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.it .dot{width:10px;height:10px;border-radius:2px;background:var(--c)}.it b{font-weight:500;font-size:14.5px;display:block}.it small{color:var(--mute);font-size:13px}
+.go{font-size:14px;font-weight:600;white-space:nowrap}
+@media(max-width:900px){.calw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.day{min-height:52px;padding:4px;align-items:center}.ci{font-size:0;width:7px;height:7px;border:0;border-radius:50%;background:var(--c);padding:0;display:inline-block}.day{flex-direction:row;flex-wrap:wrap;align-content:flex-start;justify-content:center}.dn{width:24px;height:24px;font-size:13px;margin:0 calc(50% - 12px)}.more{font-size:10px}.wd{padding:6px 2px;text-align:center;font-size:12px}.tk{grid-template-columns:auto minmax(0,1fr)}.tk>button{grid-column:2;justify-self:start}.ag{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.grid2,.flt{grid-template-columns:minmax(0,1fr)}.qq{flex-direction:column;align-items:flex-start}.bar{grid-template-columns:7.5em minmax(0,1fr) 2em}.steps li{font-size:11.5px}}
 </style>
 <main id="view"></main>
 <div id="modal" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<script type="application/json" id="state">{"settings":{"adozione":"","referente":"","legale":"","presidente":"","ad":""},"sistemi":[{"id":"s1","esempio":true,"nome":"Sistema di diagnosi della casa costruttrice","fornitore":"Casa costruttrice","origine":"Fornito dalla casa costruttrice","finalita":"Diagnosi guasti e indicazioni di riparazione in officina","funzione":"Service / officina","sede":"Tutte le unità locali","dati":"Dati tecnici del veicolo, telaio, chilometraggio","rischio":"alto","misure":"Verifica del tecnico e attestazione del capo officina sull'ordine di lavoro (4.4 d)","supervisore":"","autorizzatoDa":"","dataAut":"","stato":"Attivo","note":""},{"id":"s2","esempio":true,"nome":"Assistente IA generativa — account aziendali","fornitore":"Da indicare","origine":"Servizio online / IA generativa","finalita":"Redazione testi, sintesi, supporto d'ufficio","funzione":"Tutte le funzioni","sede":"Sede principale","dati":"Nessun dato personale di clienti, candidati o dipendenti (divieto g)","rischio":"minimo","misure":"Accesso solo con account aziendale nominativo; verifica umana dell'output (4.6)","supervisore":"Referente IA","autorizzatoDa":"Amministratore Delegato","dataAut":"","stato":"Attivo","note":""},{"id":"s3","esempio":true,"nome":"Chatbot del sito per prenotazioni service","fornitore":"Da indicare","origine":"Acquistato / in licenza","finalita":"Risposte ai clienti e prenotazione appuntamenti","funzione":"Marketing","sede":"Sito web","dati":"Nome, contatti, targa","rischio":"limitato","misure":"Avviso all'utente che sta parlando con un sistema di IA; passaggio a operatore","supervisore":"Responsabile Ufficio Marketing","autorizzatoDa":"","dataAut":"","stato":"Attivo","note":""}],"richieste":[{"id":"r1","esempio":true,"data":"","richiedente":"Responsabile Ufficio HR","funzione":"Ufficio HR","nome":"Software di screening dei CV","fornitore":"Da indicare","finalita":"Preselezione candidature","dati":"CV, dati personali dei candidati","utenti":"Addetti Ufficio HR","terzo":true,"rischio":"alto","doc_conf":false,"doc_istr":false,"doc_cyber":false,"dpia":"Necessaria — da fare","sorveglianza":"Riesame motivato di ogni esito da parte di un addetto HR (4.4 c)","legaleOk":false,"c_aiact":false,"c_vuln":false,"c_231":false,"autRuolo":"","autNome":"","dataAut":"","esito":"In corso","sistemaId":""}],"segnalazioni":[{"id":"g1","esempio":true,"data":"","tipo":"Output anomalo","sistema":"Sistema di diagnosi della casa costruttrice","descrizione":"Indicazione di riparazione incoerente con i rilievi del tecnico","segnalante":"Capo officina","sospeso":false,"infoVertici":false,"infoOdv":false,"dataOdv":"","stato":"Aperta","azioni":""}],"formazione":[],"invii":[],"note":{}}</script>
+<script type="application/json" id="state">{"settings": {"adozione": "", "referente": "", "legale": "", "presidente": "", "ad": ""}, "sistemi": [{"id": "s1", "esempio": true, "nome": "Sistema di diagnosi della casa costruttrice", "fornitore": "Casa costruttrice", "origine": "Fornito dalla casa costruttrice", "finalita": "Diagnosi guasti e indicazioni di riparazione in officina", "funzione": "Service / officina", "sede": "Tutte le unità locali", "dati": "Dati tecnici del veicolo, telaio, chilometraggio", "rischio": "alto", "misure": "Verifica del tecnico e attestazione del capo officina sull'ordine di lavoro (4.4 d)", "supervisore": "", "autorizzatoDa": "", "dataAut": "", "stato": "Attivo", "note": ""}, {"id": "s2", "esempio": true, "nome": "Assistente IA generativa — account aziendali", "fornitore": "Da indicare", "origine": "Servizio online / IA generativa", "finalita": "Redazione testi, sintesi, supporto d'ufficio", "funzione": "Tutte le funzioni", "sede": "Sede principale", "dati": "Nessun dato personale di clienti, candidati o dipendenti (divieto g)", "rischio": "minimo", "misure": "Accesso solo con account aziendale nominativo; verifica umana dell'output (4.6)", "supervisore": "Referente IA", "autorizzatoDa": "Amministratore Delegato", "dataAut": "", "stato": "Attivo", "note": ""}, {"id": "s3", "esempio": true, "nome": "Chatbot del sito per prenotazioni service", "fornitore": "Da indicare", "origine": "Acquistato / in licenza", "finalita": "Risposte ai clienti e prenotazione appuntamenti", "funzione": "Marketing", "sede": "Sito web", "dati": "Nome, contatti, targa", "rischio": "limitato", "misure": "Avviso all'utente che sta parlando con un sistema di IA; passaggio a operatore", "supervisore": "Responsabile Ufficio Marketing", "autorizzatoDa": "", "dataAut": "", "stato": "Attivo", "note": ""}], "richieste": [{"id": "r1", "esempio": true, "data": "", "richiedente": "Responsabile Ufficio HR", "funzione": "Ufficio HR", "nome": "Software di screening dei CV", "fornitore": "Da indicare", "finalita": "Preselezione candidature", "dati": "CV, dati personali dei candidati", "utenti": "Addetti Ufficio HR", "terzo": true, "rischio": "alto", "doc_conf": false, "doc_istr": false, "doc_cyber": false, "dpia": "Necessaria — da fare", "sorveglianza": "Riesame motivato di ogni esito da parte di un addetto HR (4.4 c)", "legaleOk": false, "c_aiact": false, "c_vuln": false, "c_231": false, "autRuolo": "", "autNome": "", "dataAut": "", "esito": "In corso", "sistemaId": ""}], "segnalazioni": [{"id": "g1", "esempio": true, "data": "", "tipo": "Output anomalo", "sistema": "Sistema di diagnosi della casa costruttrice", "descrizione": "Indicazione di riparazione incoerente con i rilievi del tecnico", "segnalante": "Capo officina", "sospeso": false, "infoVertici": false, "infoOdv": false, "dataOdv": "", "stato": "Aperta", "azioni": ""}], "formazione": [], "invii": [], "note": {}, "attivita": [], "eventi": []}</script>
 <script id="main">
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -101,6 +135,7 @@ const HEAD=$$('head [data-k]').map(n=>n.outerHTML).join('\n');
 const TOP=$('#top').outerHTML+'\n'+$$('body > style[data-k]').map(n=>n.outerHTML).join('\n');
 const MAIN=$('#main').outerHTML;
 let S=JSON.parse($('#state').textContent);
+const norm=()=>{['sistemi','richieste','segnalazioni','formazione','invii','attivita','eventi'].forEach(k=>S[k]=S[k]||[]);S.settings=S.settings||{};S.note=S.note||{}};norm();
 let cap=null, dl=null, ready=false;
 
 const pad=n=>String(n).padStart(2,'0');
@@ -150,7 +185,7 @@ async function save(msg){
   ready=true;render();
 })();
 function offline(){
-  try{const l=localStorage.getItem('ria-state');if(l){S=JSON.parse(l)}}catch(e){}
+  try{const l=localStorage.getItem('ria-state');if(l){S=JSON.parse(l);norm()}}catch(e){}
   $('#sync').textContent='Salvataggio solo in questo browser';ready=true;render();
 }
 
@@ -197,7 +232,7 @@ function field(f,o){
   let inp;
   if(f.t==='ta')inp=`<textarea id="${id}" data-k="${f.k}" rows="2">${esc(v)}</textarea>`;
   else if(f.t==='sel')inp=`<select id="${id}" data-k="${f.k}">${f.o.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x||'—'];return `<option value="${esc(a)}" ${a===v?'selected':''}>${esc(b)}</option>`}).join('')}</select>`;
-  else inp=`<input id="${id}" data-k="${f.k}" type="${f.t==='date'?'date':f.t==='num'?'number':'text'}" value="${esc(v)}">`;
+  else inp=`<input id="${id}" data-k="${f.k}" type="${f.t==='date'?'date':f.t==='num'?'number':f.t==='time'?'time':'text'}" value="${esc(v)}">`;
   return `<label class="fl" for="${id}"><span>${esc(f.l)}${f.req?' *':''}</span>${inp}</label>`;
 }
 function openForm(title,fields,obj,onSave,extra){
@@ -221,17 +256,34 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden
 /* ---------- analysis ---------- */
 function gaps(){
   const g=[], st=S.settings, act=S.sistemi.filter(s=>s.stato!=='Dismesso');
-  act.filter(s=>s.rischio==='vietato').forEach(s=>g.push(['r',`“${s.nome}” è classificato vietato: va dismesso immediatamente (4.2 d).`,'registro']));
-  S.segnalazioni.filter(x=>x.stato!=='Chiusa'&&odvDue(x)&&!x.infoOdv).forEach(x=>g.push(['r',`Segnalazione “${x.tipo}” non ancora comunicata all'OdV (§5).`,'segnalazioni']));
-  act.filter(s=>s.rischio==='alto'&&!s.supervisore).forEach(s=>g.push(['r',`“${s.nome}” è ad alto rischio senza supervisore umano designato per iscritto (4.4 a).`,'registro']));
-  act.filter(s=>!s.autorizzatoDa).forEach(s=>g.push(['a',`“${s.nome}” è in uso senza autorizzazione scritta registrata (4.3 d, divieto a).`,'registro']));
-  act.filter(s=>!s.rischio).forEach(s=>g.push(['a',`“${s.nome}” non è ancora classificato per livello di rischio (4.2 a-iv).`,'registro']));
-  S.segnalazioni.filter(x=>x.stato!=='Chiusa'&&!x.infoVertici&&x.tipo!=='Richiesta, ispezione o iniziativa di autorità').forEach(x=>g.push(['a',`Segnalazione “${x.tipo}”: informare Presidente o AD (4.4 e-ii).`,'segnalazioni']));
-  S.richieste.filter(r=>stage(r).n<5&&r.esito!=='Respinta').forEach(r=>g.push(['a',`Richiesta “${r.nome}”: fase “${stage(r).l}”.`,'richieste']));
-  if(!st.adozione)g.push(['a','Imposta la data di adozione della procedura per calcolare le scadenze.','impostazioni']);
-  if(!FTIPI.some(t=>t.startsWith('Iniziale')&&S.formazione.some(f=>f.tipo===t)))g.push(['a','Formazione iniziale per tutti gli utilizzatori non ancora registrata (4.7 a-i).','formazione']);
+  act.filter(s=>s.rischio==='vietato').forEach(s=>g.push(['r',`“${s.nome}” è classificato vietato: va dismesso immediatamente (4.2 d).`,'registro','vie:'+s.id]));
+  S.segnalazioni.filter(x=>x.stato!=='Chiusa'&&odvDue(x)&&!x.infoOdv).forEach(x=>g.push(['r',`Segnalazione “${segL(x)}” non ancora comunicata all'OdV (§5).`,'segnalazioni','odv:'+x.id]));
+  act.filter(s=>s.rischio==='alto'&&!s.supervisore).forEach(s=>g.push(['r',`“${s.nome}” è ad alto rischio senza supervisore umano designato per iscritto (4.4 a).`,'registro','sup:'+s.id]));
+  S.attivita.filter(a=>!a.fatta&&a.scadenza&&daysTo(a.scadenza)<0).forEach(a=>g.push(['r',`Attività scaduta: “${a.titolo}”.`,'attivita','late:'+a.id]));
+  act.filter(s=>!s.autorizzatoDa).forEach(s=>g.push(['a',`“${s.nome}” è in uso senza autorizzazione scritta registrata (4.3 d, divieto a).`,'registro','aut:'+s.id]));
+  act.filter(s=>!s.rischio).forEach(s=>g.push(['a',`“${s.nome}” non è ancora classificato per livello di rischio (4.2 a-iv).`,'registro','cls:'+s.id]));
+  S.segnalazioni.filter(x=>x.stato!=='Chiusa'&&!x.infoVertici&&x.tipo!=='Richiesta, ispezione o iniziativa di autorità').forEach(x=>g.push(['a',`Segnalazione “${segL(x)}”: informare Presidente o AD (4.4 e-ii).`,'segnalazioni','vert:'+x.id]));
+  S.richieste.filter(r=>stage(r).n<5&&r.esito!=='Respinta').forEach(r=>g.push(['a',`Richiesta “${r.nome}”: fase “${stage(r).l}”.`,'richieste','ric:'+r.id]));
+  if(!st.adozione)g.push(['a','Imposta la data di adozione della procedura per calcolare le scadenze.','impostazioni','adoz']);
+  if(!FTIPI.some(t=>t.startsWith('Iniziale')&&S.formazione.some(f=>f.tipo===t)))g.push(['a','Formazione iniziale per tutti gli utilizzatori non ancora registrata (4.7 a-i).','formazione','form-in']);
+  S.formazione.filter(f=>!f.presenze).forEach(f=>g.push(['a',`Formazione del ${it(f.data)}: presenze non documentate (4.7 a).`,'formazione','pres:'+f.id]));
   return g;
 }
+const covered=k=>S.attivita.find(a=>(a.fonti||[]).includes(k));
+/* calendar items */
+function items(){
+  const L=[];
+  S.attivita.forEach(a=>a.scadenza&&L.push({d:a.scadenza,k:a.fatta?'done':'att',l:a.titolo,go:'attivita',t:'Attività',id:a.id}));
+  deadlines().forEach(x=>L.push({d:x.due,k:'sca',l:x.l,go:'cruscotto',t:'Scadenza della procedura'}));
+  S.eventi.forEach(e=>e.data&&L.push({d:e.data,k:'ev',l:(e.ora?e.ora+' · ':'')+e.titolo,go:'calendario',t:e.tipo||'Evento',id:e.id}));
+  S.formazione.forEach(f=>f.data&&L.push({d:f.data,k:'for',l:'Formazione: '+(f.destinatari||f.tipo),go:'formazione',t:'Formazione'}));
+  S.segnalazioni.forEach(x=>x.data&&L.push({d:x.data,k:'seg',l:'Segnalazione: '+segL(x),go:'segnalazioni',t:'Segnalazione'}));
+  S.sistemi.forEach(x=>x.dataAut&&L.push({d:x.dataAut,k:'aut',l:'Autorizzato: '+x.nome,go:'registro',t:'Autorizzazione'}));
+  return L.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.l<b.l?-1:1);
+}
+const KN={att:'Attività',done:'Completata',sca:'Scadenza',ev:'Evento',for:'Formazione',seg:'Segnalazione',aut:'Autorizzazione'};
+const itemRow=i=>`<li class="it k${i.k}"><span class="dot"></span><span><b>${esc(i.l)}</b><small>${esc(i.t)}</small></span>${i.k==='ev'?`<button class="g sm" data-a="edit-ev" data-id="${i.id}">Apri</button>`:i.k==='att'||i.k==='done'?`<button class="g sm" data-a="edit-att" data-id="${i.id}">Apri</button>`:`<a class="go" href="#${i.go}">Vai</a>`}</li>`;
+const segL=x=>x.tipo+(x.sistema&&x.sistema!=='Non censito / altro'?' — '+x.sistema:x.descrizione?' — '+x.descrizione.split(/[.:;]/)[0].slice(0,70):'');
 const odvDue=x=>{const s=S.sistemi.find(y=>y.nome===x.sistema);return !['Malfunzionamento','Output anomalo'].includes(x.tipo)||(s&&s.rischio==='alto')};
 function stage(r){
   if(r.esito==='Respinta')return{n:0,l:'Respinta'};
@@ -264,13 +316,68 @@ V.cruscotto=()=>{
   return `${sample?`<div class="exb band"><div class="wrap"><span>Il registro contiene alcune voci di esempio per mostrarti come funziona.</span> <button class="g" data-a="clear-ex">Elimina le voci di esempio</button></div></div>`:''}
   <section class="band"><div class="wrap dash">
    <div class="read ${red?'alarm':''}"><div class="big">${g.length}</div><div class="bl">${g.length===1?'azione aperta':'azioni aperte'}${red?` · <b>${red} urgenti</b>`:''}</div>
-    <ul class="gl">${g.length?g.map(x=>`<li class="${x[0]}"><a href="#${x[2]}">${esc(x[1])}</a></li>`).join(''):'<li class="ok">Nessuna azione aperta. Tutto in regola.</li>'}</ul></div>
+    <ul class="gl">${g.length?g.map(x=>`<li class="${x[0]}"><a href="#${x[2]}">${esc(x[1])}</a>${covered(x[3])?` <a class="intodo" href="#attivita">In lista attività</a>`:''}</li>`).join(''):'<li class="ok">Nessuna azione aperta. Tutto in regola.</li>'}</ul></div>
    <div class="strips">
+    <div class="strip"><h3>Prossimi 14 giorni</h3>${(()=>{const t=today(),e=addD(t,14),L=items().filter(i=>i.d>=t&&i.d<=e&&i.k!=='done');const late=S.attivita.filter(a=>!a.fatta&&a.scadenza&&a.scadenza<t).length;return (late?`<p class="warn">${late} ${late===1?'attività scaduta':'attività scadute'} — <a href="#attivita">vedi</a></p>`:'')+(L.length?L.map(i=>`<div class="ag"><b>${esc(it(i.d))}</b><span class="k${i.k}">${esc(i.l)}</span></div>`).join(''):'<p class="mute">Niente in programma. <a href="#calendario">Apri il calendario</a></p>')})()}</div>
     <div class="strip"><h3>Scadenze</h3>${d.length?d.map(x=>`<div class="dl ${dueCls(x.due)}"><span>${esc(x.l)}</span><b>${it(x.due)}<small>${dueTxt(x.due)}</small></b></div>`).join(''):'<p class="mute">Imposta la data di adozione in <a href="#impostazioni">Impostazioni</a>.</p>'}</div>
     <div class="strip"><h3>Sistemi in uso per classe di rischio</h3>${by.map(([k,n])=>`<div class="bar"><span>${esc(RISK[k])}</span><i><em class="k-${k||'nd'}" style="width:${n/mx*100}%"></em></i><b>${n}</b></div>`).join('')}</div>
     <div class="strip kpis"><div><b>${act.length}</b><span>sistemi nel Registro</span></div><div><b>${S.richieste.filter(r=>stage(r).n>0&&stage(r).n<5).length}</b><span>richieste in corso</span></div><div><b>${S.segnalazioni.filter(x=>x.stato!=='Chiusa').length}</b><span>segnalazioni aperte</span></div><div><b>${S.formazione.reduce((a,f)=>a+(+f.partecipanti||0),0)}</b><span>presenze in formazione</span></div></div>
    </div></div></section>`;
 };
+
+/* ---------- attività ---------- */
+const AREE=['Registro','Richieste','Segnalazioni e OdV','Formazione','Privacy','Report','Altro'];
+const R2A={registro:'Registro',richieste:'Richieste',segnalazioni:'Segnalazioni e OdV',formazione:'Formazione',impostazioni:'Altro',attivita:'Altro'};
+const ATT_F=[{k:'titolo',l:'Attività',req:1},{k:'scadenza',l:'Scadenza',t:'date'},{k:'resp',l:'Responsabile'},{k:'prio',l:'Priorità',t:'sel',o:['Alta','Media','Bassa']},{k:'area',l:'Area',t:'sel',o:AREE},{k:'fatta',l:'Completata',t:'chk'},{k:'note',l:'Note',t:'ta'}];
+const EV_F=[{k:'titolo',l:'Titolo',req:1},{k:'tipo',l:'Tipo',t:'sel',o:['Riunione con l\'OdV','Consiglio di Amministrazione','Formazione','Verifica','Incontro con fornitore','Altro']},{k:'data',l:'Data',t:'date',req:1},{k:'ora',l:'Ora',t:'time'},{k:'luogo',l:'Luogo o link'},{k:'partecipanti',l:'Partecipanti'},{k:'note',l:'Note',t:'ta'}];
+let af='aperte';
+const PR={Alta:0,Media:1,Bassa:2};
+function attRow(a){const late=!a.fatta&&a.scadenza&&daysTo(a.scadenza)<0;
+ return `<li class="tk ${a.fatta?'fatto':''}"><label class="cb"><input type="checkbox" data-t="${a.id}" ${a.fatta?'checked':''} aria-label="Completata"></label>
+ <div class="tb"><b>${esc(a.titolo)}</b><div class="tm">${a.scadenza?`<span class="${late?'warn':''}">${esc(it(a.scadenza))}${a.fatta?'':' · '+dueTxt(a.scadenza)}</span>`:'<span>Senza scadenza</span>'}${a.resp?`<span>${esc(a.resp)}</span>`:''}<span class="pr p${PR[a.prio]??1}">${esc(a.prio||'Media')}</span>${a.area?`<span>${esc(a.area)}</span>`:''}</div>${a.note?`<p class="tn">${esc(a.note)}</p>`:''}</div>
+ <button class="g sm" data-a="edit-att" data-id="${a.id}">Apri</button></li>`}
+V.attivita=()=>{const t=today(),w=addD(t,7);
+ const srt=L=>L.slice().sort((a,b)=>(a.scadenza||'9')<(b.scadenza||'9')?-1:(a.scadenza||'9')>(b.scadenza||'9')?1:(PR[a.prio]??1)-(PR[b.prio]??1));
+ const op=srt(S.attivita.filter(a=>!a.fatta)), dn=S.attivita.filter(a=>a.fatta).sort((a,b)=>(b.dataFatta||'')>(a.dataFatta||'')?1:-1);
+ const grp=[['Scadute',op.filter(a=>a.scadenza&&a.scadenza<t)],['Entro 7 giorni',op.filter(a=>a.scadenza&&a.scadenza>=t&&a.scadenza<=w)],['Più avanti',op.filter(a=>a.scadenza&&a.scadenza>w)],['Senza scadenza',op.filter(a=>!a.scadenza)]];
+ const sug=gaps().filter(x=>!covered(x[3])&&!x[3].startsWith('late:'));
+ return `<section class="band"><div class="wrap">
+ <div class="hd"><div><h2>Attività</h2><p class="mute">${op.length} da fare · ${dn.length} completate. Spunta un'attività per segnarla come fatta.</p></div>
+ <div class="acts"><button data-a="add-att">Nuova attività</button><button class="g" data-a="ics">${dl?'Esporta in Outlook (.ics)':'Copia calendario (.ics)'}</button></div></div>
+ <div class="seg" role="tablist">${[['aperte','Da fare'],['fatte','Completate'],['sug','Suggerite ('+sug.length+')']].map(([k,l])=>`<button class="${af===k?'on':''}" data-a="af" data-f="${k}" role="tab" aria-selected="${af===k}">${l}</button>`).join('')}</div>
+ ${af==='aperte'?(op.length?grp.filter(g=>g[1].length).map(([h,L])=>`<h3 class="gh ${h==='Scadute'?'warn':''}">${h} <span class="mute">${L.length}</span></h3><ul class="tl">${L.map(attRow).join('')}</ul>`).join(''):'<p class="empty">Nessuna attività da fare.</p>')
+ :af==='fatte'?(dn.length?`<ul class="tl">${dn.map(attRow).join('')}</ul>`:'<p class="empty">Nessuna attività completata.</p>')
+ :(sug.length?`<p class="mute">Questi punti aperti del cruscotto non sono ancora nella tua lista.</p><ul class="tl">${sug.map(x=>`<li class="tk"><span class="sd ${x[0]}"></span><div class="tb"><b>${esc(x[1])}</b></div><button class="sm" data-a="sug-add" data-key="${esc(x[3])}">Aggiungi</button></li>`).join('')}</ul>`:'<p class="empty">Tutti i punti aperti del cruscotto sono già nella tua lista.</p>')}
+ </div></section>`};
+/* ---------- calendario ---------- */
+let cm=null, csel=null;
+V.calendario=()=>{const t=today();if(!cm){const d=pd(t);cm=[d.getFullYear(),d.getMonth()]}if(!csel)csel=t;
+ const [y,m]=cm, off=(new Date(y,m,1).getDay()+6)%7, dim=new Date(y,m+1,0).getDate(), rows=Math.ceil((off+dim)/7), all=items();
+ const by={};all.forEach(i=>(by[i.d]=by[i.d]||[]).push(i));
+ let cells='';for(let c=0;c<rows*7;c++){const dd=c-off+1;if(dd<1||dd>dim){cells+='<div class="day out"></div>';continue}
+  const ds=y+'-'+pad(m+1)+'-'+pad(dd),L=by[ds]||[];
+  cells+=`<button class="day ${ds===t?'tod':''} ${ds===csel?'sel':''}" data-a="cal-day" data-d="${ds}" aria-label="${dd} — ${L.length} voci"><span class="dn">${dd}</span>${L.slice(0,3).map(i=>`<span class="ci k${i.k}">${esc(i.l)}</span>`).join('')}${L.length>3?`<span class="more">+${L.length-3}</span>`:''}</button>`}
+ const mon=new Date(y,m,1).toLocaleDateString('it-IT',{month:'long',year:'numeric'});
+ const sel=by[csel]||[], nx=all.filter(i=>i.d>=t&&i.d<=addD(t,45)&&i.k!=='done');
+ return `<section class="band"><div class="wrap">
+ <div class="hd"><div><h2 class="cap">${esc(mon)}</h2><p class="mute">Attività, scadenze della procedura, eventi, formazione e segnalazioni.</p></div>
+ <div class="acts"><button class="g" data-a="cal-mv" data-n="-1" aria-label="Mese precedente">‹</button><button class="g" data-a="cal-mv" data-n="0">Oggi</button><button class="g" data-a="cal-mv" data-n="1" aria-label="Mese successivo">›</button><button data-a="add-ev">Nuovo evento</button><button class="g" data-a="ics">${dl?'Esporta in Outlook (.ics)':'Copia .ics'}</button></div></div>
+ <div class="calw"><div><div class="cal"><div class="wd">Lun</div><div class="wd">Mar</div><div class="wd">Mer</div><div class="wd">Gio</div><div class="wd">Ven</div><div class="wd">Sab</div><div class="wd">Dom</div>${cells}</div>
+ <div class="leg">${['att','sca','ev','for','seg','aut'].map(k=>`<span class="k${k}"><i></i>${KN[k]}</span>`).join('')}</div></div>
+ <aside class="dayp"><h3 class="cap">${esc(pd(csel).toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long'}))}</h3>
+ ${sel.length?`<ul class="il">${sel.map(itemRow).join('')}</ul>`:'<p class="mute">Niente in programma.</p>'}
+ <div class="acts"><button class="sm" data-a="add-att-d">Attività per questo giorno</button><button class="g sm" data-a="add-ev-d">Evento</button></div>
+ <h3 class="nxh">Prossimi 45 giorni</h3>${nx.length?`<ul class="il">${nx.map(i=>`<li class="it k${i.k}"><span class="dot"></span><span><b>${esc(i.l)}</b><small>${esc(it(i.d))} · ${esc(i.t)}</small></span></li>`).join('')}</ul>`:'<p class="mute">Niente in programma.</p>'}</aside></div>
+ </div></section>`};
+function icsText(){const st=x=>x.replace(/-/g,''),es=x=>String(x||'').replace(/\\/g,'\\\\').replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n');
+ const now=new Date(),stamp=now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+'00Z';
+ const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bonera SpA//Referente IA//IT','CALSCALE:GREGORIAN','X-WR-CALNAME:Referente IA'];
+ const ad=(uid,d,sum,desc)=>L.push('BEGIN:VEVENT','UID:'+uid+'@referente-ia','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+st(d),'DTEND;VALUE=DATE:'+st(addD(d,1)),'SUMMARY:'+es(sum),'DESCRIPTION:'+es(desc),'END:VEVENT');
+ S.attivita.filter(a=>!a.fatta&&a.scadenza).forEach(a=>ad(a.id,a.scadenza,'Referente IA: '+a.titolo,[a.resp&&'Responsabile: '+a.resp,a.prio&&'Priorità: '+a.prio,a.note].filter(Boolean).join('\n')));
+ deadlines().forEach((x,i)=>ad('sca'+i+st(x.due),x.due,'Scadenza procedura IA: '+x.l,'Procedura n. 12'));
+ S.eventi.forEach(e=>{if(e.ora){const[h,mi]=e.ora.split(':').map(Number),e2=(h+1)%24;L.push('BEGIN:VEVENT','UID:'+e.id+'@referente-ia','DTSTAMP:'+stamp,'DTSTART:'+st(e.data)+'T'+pad(h)+pad(mi)+'00','DTEND:'+st(e.data)+'T'+pad(e2)+pad(mi)+'00','SUMMARY:'+es(e.titolo),'LOCATION:'+es(e.luogo),'DESCRIPTION:'+es([e.partecipanti&&'Partecipanti: '+e.partecipanti,e.note].filter(Boolean).join('\n')),'END:VEVENT')}else ad(e.id,e.data,e.titolo,e.note)});
+ L.push('END:VCALENDAR');return L.join('\r\n')}
+
 let q='', rf='';
 V.registro=()=>`<section class="band"><div class="wrap">
  <div class="hd"><div><h2>Registro dei sistemi di IA</h2><p class="mute">Allegato A · tenuto dal Referente IA (4.2). Un sistema si usa solo dopo l'autorizzazione scritta e l'iscrizione qui.</p></div>
@@ -343,7 +450,7 @@ function repText(){
   G.forEach(x=>L.push(`- ${it(x.data)} · ${x.tipo} · ${x.sistema||'—'} · ${x.stato}${x.azioni?' · azioni: '+x.azioni:''}`));
   L.push('','5. FORMAZIONE',`Sessioni nell'anno: ${F.length}; presenze complessive: ${F.reduce((a,f)=>a+(+f.partecipanti||0),0)}; sessioni con presenze documentate: ${F.filter(f=>f.presenze).length}.`);
   F.forEach(f=>L.push(`- ${it(f.data)} · ${f.tipo} · ${f.destinatari||''} · ${f.partecipanti||0} partecipanti`));
-  const g=gaps().filter(x=>x[2]!=='impostazioni');
+  const g=gaps().filter(x=>x[2]!=='impostazioni'&&x[2]!=='attivita');
   L.push('','6. SCOSTAMENTI DALLA PROCEDURA E RELATIVE RAGIONI');
   g.length?g.forEach(x=>L.push('- '+x[1])):L.push('- Nessuno scostamento rilevato.');
   if((S.note||{})[y])L.push('',S.note[y]);
@@ -406,6 +513,19 @@ function ricForm(o){openForm(o.id?'Richiesta sistema IA':'Nuova richiesta sistem
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
   if(a==='close')return closeForm();
+  const attForm=o=>openForm(o.id?'Attività':'Nuova attività',ATT_F,o,v=>{v.id=v.id||uid('a');if(v.fatta&&!v.dataFatta)v.dataFatta=today();if(!v.fatta)v.dataFatta='';upsert('attivita',v);save('Attività salvata')},o.id?del('attivita',o.id):'');
+  const evForm=o=>openForm(o.id?'Evento':'Nuovo evento',EV_F,o,v=>{v.id=v.id||uid('e');upsert('eventi',v);save('Evento salvato')},o.id?del('eventi',o.id):'');
+  if(a==='add-att')return attForm({prio:'Media',area:'Altro',resp:S.settings.referente||''});
+  if(a==='add-att-d')return attForm({prio:'Media',area:'Altro',resp:S.settings.referente||'',scadenza:csel});
+  if(a==='edit-att')return attForm({...find('attivita',id)});
+  if(a==='sug-add'){const x=gaps().find(g=>g[3]===b.dataset.key);if(x)attForm({titolo:x[1],prio:x[0]==='r'?'Alta':'Media',area:R2A[x[2]]||'Altro',resp:S.settings.referente||'',fonti:[x[3]]});return}
+  if(a==='af'){af=b.dataset.f;render();return}
+  if(a==='add-ev')return evForm({data:csel||today(),tipo:'Altro'});
+  if(a==='add-ev-d')return evForm({data:csel,tipo:'Altro'});
+  if(a==='edit-ev')return evForm({...find('eventi',id)});
+  if(a==='cal-mv'){const n=+b.dataset.n;if(!n){const d=pd(today());cm=[d.getFullYear(),d.getMonth()];csel=today()}else{const d=new Date(cm[0],cm[1]+n,1);cm=[d.getFullYear(),d.getMonth()]}render();return}
+  if(a==='cal-day'){csel=b.dataset.d;render();const p=$('.dayp');if(p&&window.innerWidth<900)p.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(a==='ics'){const t=icsText();if(dl)return down('Referente IA.ics',t);return copy(t)}
   if(a==='add-sis')return sisForm({stato:'Attivo'});
   if(a==='edit-sis')return sisForm({...find('sistemi',id)});
   if(a==='add-ric')return ricForm({data:today(),esito:'In corso',terzo:true});
@@ -431,13 +551,14 @@ document.addEventListener('click',e=>{
   if(a==='dl-json')return down(`Referente IA dati ${today()}.json`,JSON.stringify(S,null,1));
   if(a==='import'){try{const o=JSON.parse($('#imp').value);if(!o||!Array.isArray(o.sistemi))throw 0;
     if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confermi? I dati attuali saranno sostituiti';return}
-    S={settings:{},sistemi:[],richieste:[],segnalazioni:[],formazione:[],invii:[],note:{},...o};save('Dati ripristinati')}catch(x){toast('Il testo incollato non è una copia valida')}}
+    S={settings:{},sistemi:[],richieste:[],segnalazioni:[],formazione:[],invii:[],attivita:[],eventi:[],note:{},...o};norm();save('Dati ripristinati')}catch(x){toast('Il testo incollato non è una copia valida')}}
 });
 document.addEventListener('input',e=>{
   if(e.target.id==='q'){q=e.target.value;regTable()}
   if(e.target.closest&&e.target.closest('#qz')&&e.target.type==='radio'){QA[+e.target.name.slice(1)]=+e.target.value;drawRes()}
 });
 document.addEventListener('change',e=>{
+  if(e.target.dataset&&e.target.dataset.t){const x=find('attivita',e.target.dataset.t);if(x){x.fatta=e.target.checked;x.dataFatta=x.fatta?today():'';save(x.fatta?'Attività completata':'Attività riaperta')}return}
   if(e.target.id==='rf'){rf=e.target.value;regTable()}
   if(e.target.id==='anno'){anno=+e.target.value;render()}
   if(e.target.id==='impf'&&e.target.files[0]){e.target.files[0].text().then(t=>{$('#imp').value=t})}
