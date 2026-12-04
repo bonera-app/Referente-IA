@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="it"><head>
+<meta charset="utf-8" data-k>
+<meta name="viewport" content="width=device-width, initial-scale=1" data-k>
+<title data-k>Referente IA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" data-k>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" data-k>
+<style data-k>
+/* VOICE: sala di controllo di compliance — asciutta, precisa, senza fronzoli
+   IDEA: il quadro allarmi di un'officina: spie, scadenze, registro
+   PICTURE: il readout dominante "azioni aperte" con le spie accanto
+   COLOUR and TYPE: acciaio #d5dbe0, nero, bianco, rosso allarme #e8251a; Inter Tight + Inter
+   LAYOUT: barra nera con navigazione, readout 40% + strisce sottili, tabelle registro */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191c);--panel:light-dark(#d5dbe0,#22272b);--soft:light-dark(#eef1f3,#1c2024);--ink:light-dark(#0b0d0e,#eef1f3);--mute:light-dark(#4a535a,#9aa4ab);--line:light-dark(#b9c1c7,#343b41);--red:#e8251a;--redt:light-dark(#c41c12,#ff6b5f);--amb:light-dark(#9a5200,#f0a040);--ok:light-dark(#1f6b3a,#5cc98a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:19px}
+a{color:var(--ink);text-underline-offset:3px}
+.band{padding:clamp(22px,3.5vw,48px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.mute{color:var(--mute)}.small{font-size:13.5px}
+button,.btn{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.g{background:transparent;color:var(--ink);border-color:var(--line)}button.r{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:10px 12px;min-height:44px;width:100%}
+pre,.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13.5px;color:var(--mute);font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+</head><body>
+<header id="top">
+<style data-k>
+#top{background:#0b0d0e;color:#fff;padding:18px max(4vw,16px) 0}
+#top .row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;max-width:1240px;margin:0 auto}
+#top h1{font-size:clamp(22px,2.6vw,30px)}#top h1 span{color:var(--red)}
+#top .sub{color:#9aa4ab;font-size:13.5px}
+#nav{display:flex;gap:4px;max-width:1240px;margin:14px auto 0;overflow-x:auto;scrollbar-width:none}
+#nav a{flex:none;color:#c9d0d5;text-decoration:none;font-weight:500;font-size:15px;padding:12px 14px;border-bottom:3px solid transparent;white-space:nowrap}
+#nav a.on{color:#fff;border-color:var(--red)}
+#sync{font-size:13px;color:#9aa4ab}
+</style>
+<div class="row"><div><h1>Referente IA<span>.</span></h1><div class="sub">Bonera S.p.A. · Procedura n. 12 — Utilizzo strumenti di intelligenza artificiale (D.Lgs. 231/2001)</div></div><div id="sync">Caricamento…</div></div>
+<nav id="nav" aria-label="Sezioni">
+<a href="#cruscotto">Cruscotto</a><a href="#registro">Registro (All. A)</a><a href="#richieste">Richieste (All. B)</a><a href="#classifica">Classifica rischio</a><a href="#segnalazioni">Segnalazioni e OdV</a><a href="#formazione">Formazione</a><a href="#report">Report annuale</a><a href="#procedura">Procedura</a><a href="#impostazioni">Impostazioni</a>
+</nav>
+</header>
+<style data-k>
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+.k-vietato{background:var(--red);border-color:var(--red);color:#fff}.k-alto{border-color:var(--redt);color:var(--redt)}.k-limitato{border-color:var(--ink)}.k-minimo,.k-nd{color:var(--mute)}
+.chip.ex{background:var(--panel);border-color:var(--panel);color:var(--mute);font-weight:500}
+.warn{color:var(--redt);font-weight:600}.empty{padding:28px;background:var(--soft);border-radius:8px;color:var(--mute)}
+.exb{background:var(--panel);padding-block:12px}.exb .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.dash{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:20px}
+.read{background:var(--panel);border-radius:10px;padding:clamp(20px,3vw,32px);border-top:6px solid var(--ok)}.read.alarm{border-top-color:var(--red)}
+.big{font:700 clamp(72px,11vw,128px)/.9 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums}.alarm .big{color:var(--redt)}
+.bl{font-size:17px;margin:8px 0 18px}.gl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.gl li{padding:10px 12px 10px 14px;background:var(--bg);border-radius:6px;border-left:4px solid var(--amb);font-size:15px}.gl li.r{border-color:var(--red)}.gl li.ok{border-color:var(--ok)}
+.gl a{color:inherit;text-decoration:none}.gl a:hover{text-decoration:underline}
+.strips{display:grid;gap:16px;align-content:start}.strip{border:1px solid var(--line);border-radius:10px;padding:16px 18px}.strip h3{margin-bottom:10px}
+.dl{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.dl b{text-align:right;white-space:nowrap}.dl small{display:block;font-weight:500;font-size:13px}
+.dl.r small{color:var(--redt)}.dl.a small{color:var(--amb)}.dl.ok small{color:var(--ok)}
+.bar{display:grid;grid-template-columns:9em minmax(0,1fr) 2.5em;gap:10px;align-items:center;padding:4px 0;font-size:15px}.bar i{height:12px;background:var(--soft);border-radius:3px;overflow:hidden}.bar em{display:block;height:100%;background:var(--mute)}.bar em.k-alto{background:var(--redt)}.bar em.k-limitato{background:var(--ink)}.bar b{text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.kpis b{display:block;font:700 30px "Inter Tight",sans-serif}.kpis span{font-size:13.5px;color:var(--mute)}
+.hd{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:flex-end;margin-bottom:20px}.hd p{margin:6px 0 0;max-width:68ch}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.acts select{width:auto}.sm{min-height:38px;padding:0 12px;font-size:14px}.ra{text-align:right}.n{text-align:right}
+.flt{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:10px;margin-bottom:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}.ch{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.ch p{margin:4px 0 0}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;list-style:none;padding:0;margin:14px 0}.steps li{font-size:13px;padding-top:8px;border-top:4px solid var(--soft);color:var(--mute)}
+.steps li.done{border-color:var(--ink);color:var(--ink)}.steps li.cur{border-color:var(--red);color:var(--ink);font-weight:600}.steps.no li{border-color:var(--soft);text-decoration:line-through}
+.cf{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+.cl{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,4fr);gap:28px;align-items:start}
+fieldset{border:0;border-top:1px solid var(--line);padding:12px 0 4px;margin:16px 0 0}legend{font-weight:600;font-family:"Inter Tight";font-size:17px;padding-right:10px}
+.qq{display:flex;justify-content:space-between;gap:16px;padding:8px 0;align-items:center}.yn{display:flex;gap:6px;flex:none}.yn label{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:6px;cursor:pointer}.yn input{width:auto;min-height:0}
+.res{position:sticky;top:16px;background:var(--panel);border-radius:10px;padding:22px}.rk{padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:8px;background:none!important;color:inherit!important}.rk small{display:block;color:var(--mute)}.rk b{font:700 clamp(32px,4vw,44px)/1.05 "Inter Tight",sans-serif}
+.rk.k-vietato b,.rk.k-alto b{color:var(--redt)}
+.cov{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:20px}.cv{background:var(--soft);border-radius:8px;padding:12px 14px;border-left:4px solid var(--ok);font-size:14.5px}.cv.r{border-color:var(--red)}.cv.a{border-color:var(--amb)}.cv b{display:block;margin-top:4px}
+.rep{white-space:pre-wrap;background:var(--soft);border-radius:8px;padding:20px;font:14px/1.6 Inter,sans-serif;margin-top:18px}
+.proc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}.proc h3{margin:22px 0 8px}.proc li{margin-bottom:6px}.proc td:first-child{font-weight:600;width:7em}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin:16px 0}.grid2 .acts{grid-column:1/-1}
+.fl{display:block;margin:10px 0}.fl span{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+.ck{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.ck input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--red)}
+.fh{margin:22px 0 4px;padding-top:14px;border-top:1px solid var(--line)}
+#modal{position:fixed;inset:0;background:rgb(0 0 0/.5);display:grid;place-items:start center;overflow-y:auto;padding:4vh 12px;z-index:9}#modal[hidden]{display:none}
+.dlg{background:var(--bg);border-radius:12px;width:min(680px,100%);padding:22px clamp(16px,3vw,28px)}.dh{display:flex;justify-content:space-between;align-items:center;gap:12px}.x{min-width:44px;padding:0}
+.dact{display:flex;gap:8px;margin-top:16px;position:sticky;bottom:0;background:var(--bg);padding:12px 0}.err{color:var(--redt);font-weight:600;min-height:1em}.delrow{margin:8px 0 4px;text-align:right}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;background:#0b0d0e;color:#fff;padding:12px 18px;border-radius:8px;max-width:min(560px,92vw);transition:.25s;pointer-events:none;z-index:10}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:860px){.dash,.cl,.proc{grid-template-columns:minmax(0,1fr)}.res{position:static}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid2,.flt{grid-template-columns:minmax(0,1fr)}.qq{flex-direction:column;align-items:flex-start}.bar{grid-template-columns:7.5em minmax(0,1fr) 2em}.steps li{font-size:11.5px}}
+</style>
+<main id="view"></main>
+<div id="modal" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="application/json" id="state">{"settings":{"adozione":"","referente":"","legale":"","presidente":"","ad":""},"sistemi":[{"id":"s1","esempio":true,"nome":"Sistema di diagnosi della casa costruttrice","fornitore":"Casa costruttrice","origine":"Fornito dalla casa costruttrice","finalita":"Diagnosi guasti e indicazioni di riparazione in officina","funzione":"Service / officina","sede":"Tutte le unità locali","dati":"Dati tecnici del veicolo, telaio, chilometraggio","rischio":"alto","misure":"Verifica del tecnico e attestazione del capo officina sull'ordine di lavoro (4.4 d)","supervisore":"","autorizzatoDa":"","dataAut":"","stato":"Attivo","note":""},{"id":"s2","esempio":true,"nome":"Assistente IA generativa — account aziendali","fornitore":"Da indicare","origine":"Servizio online / IA generativa","finalita":"Redazione testi, sintesi, supporto d'ufficio","funzione":"Tutte le funzioni","sede":"Sede principale","dati":"Nessun dato personale di clienti, candidati o dipendenti (divieto g)","rischio":"minimo","misure":"Accesso solo con account aziendale nominativo; verifica umana dell'output (4.6)","supervisore":"Referente IA","autorizzatoDa":"Amministratore Delegato","dataAut":"","stato":"Attivo","note":""},{"id":"s3","esempio":true,"nome":"Chatbot del sito per prenotazioni service","fornitore":"Da indicare","origine":"Acquistato / in licenza","finalita":"Risposte ai clienti e prenotazione appuntamenti","funzione":"Marketing","sede":"Sito web","dati":"Nome, contatti, targa","rischio":"limitato","misure":"Avviso all'utente che sta parlando con un sistema di IA; passaggio a operatore","supervisore":"Responsabile Ufficio Marketing","autorizzatoDa":"","dataAut":"","stato":"Attivo","note":""}],"richieste":[{"id":"r1","esempio":true,"data":"","richiedente":"Responsabile Ufficio HR","funzione":"Ufficio HR","nome":"Software di screening dei CV","fornitore":"Da indicare","finalita":"Preselezione candidature","dati":"CV, dati personali dei candidati","utenti":"Addetti Ufficio HR","terzo":true,"rischio":"alto","doc_conf":false,"doc_istr":false,"doc_cyber":false,"dpia":"Necessaria — da fare","sorveglianza":"Riesame motivato di ogni esito da parte di un addetto HR (4.4 c)","legaleOk":false,"c_aiact":false,"c_vuln":false,"c_231":false,"autRuolo":"","autNome":"","dataAut":"","esito":"In corso","sistemaId":""}],"segnalazioni":[{"id":"g1","esempio":true,"data":"","tipo":"Output anomalo","sistema":"Sistema di diagnosi della casa costruttrice","descrizione":"Indicazione di riparazione incoerente con i rilievi del tecnico","segnalante":"Capo officina","sospeso":false,"infoVertici":false,"infoOdv":false,"dataOdv":"","stato":"Aperta","azioni":""}],"formazione":[],"invii":[],"note":{}}</script>
+<script id="main">
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// capture the pristine page parts before anything renders
+const HEAD=$$('head [data-k]').map(n=>n.outerHTML).join('\n');
+const TOP=$('#top').outerHTML+'\n'+$$('body > style[data-k]').map(n=>n.outerHTML).join('\n');
+const MAIN=$('#main').outerHTML;
+let S=JSON.parse($('#state').textContent);
+let cap=null, dl=null, ready=false;
+
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const pd=s=>{if(!s)return null;const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fd=d=>d?d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()):'';
+const it=s=>{const d=typeof s==='string'?pd(s):s;return d?d.toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'}):'—'};
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return fd(d)};
+const addY=s=>{const d=pd(s);d.setFullYear(d.getFullYear()+1);return fd(d)};
+const daysTo=s=>Math.round((pd(s)-pd(today()))/864e5);
+const uid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+
+const RISK={vietato:'Vietato',alto:'Alto rischio',limitato:'Rischio limitato',minimo:'Rischio minimo','':'Da classificare'};
+const chip=r=>`<span class="chip k-${r||'nd'}">${esc(RISK[r]??r)}</span>`;
+const ex=o=>o.esempio?' <span class="chip ex">Esempio</span>':'';
+
+/* ---------- persistence ---------- */
+function buildDoc(){
+  const json=JSON.stringify(S).replace(/</g,'\\u003c');
+  return '<!DOCTYPE html>\n<html lang="it"><head>\n'+HEAD+'\n</head><body>\n'+TOP+'\n<main id="view"></main>\n<div id="modal" hidden></div>\n<div id="toast" role="status" aria-live="polite"></div>\n<script type="application/json" id="state">'+json+'<\/script>\n'+MAIN+'\n</body></html>';
+}
+let tTimer;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tTimer);tTimer=setTimeout(()=>t.classList.remove('on'),4200)}
+async function save(msg){
+  render();
+  if(cap){
+    $('#sync').textContent='Salvataggio…';
+    try{sessionStorage.setItem('ria-tab',location.hash)}catch(e){}
+    try{await cap.publish(buildDoc());toast(msg||'Salvato')}
+    catch(e){
+      const c=e&&e.code;
+      if(c==='conflict')toast('Un\'altra modifica è stata salvata prima: la pagina si aggiorna e questa va ripetuta.');
+      else if(c==='not_writer'||c==='not_granted'){toast('Hai accesso in sola lettura: modifica non salvata.')}
+      else toast('Salvataggio non riuscito ('+(c||'errore')+').');
+      $('#sync').textContent='Salvataggio non riuscito';
+    }
+  }else{
+    try{localStorage.setItem('ria-state',JSON.stringify(S));toast((msg||'Salvato')+' — solo in questo browser')}catch(e){toast('Modifica valida solo fino alla chiusura della pagina')}
+  }
+}
+(async()=>{
+  await null;
+  if(!(window.claude&&claude.use)){offline();return}
+  try{cap=await claude.use('artifact')}catch(e){cap=null}
+  try{dl=await claude.use('downloads')}catch(e){dl=null}
+  if(!cap)offline();else{$('#sync').textContent='Salvataggio automatico nella pagina'}
+  ready=true;render();
+})();
+function offline(){
+  try{const l=localStorage.getItem('ria-state');if(l){S=JSON.parse(l)}}catch(e){}
+  $('#sync').textContent='Salvataggio solo in questo browser';ready=true;render();
+}
+
+/* ---------- forms ---------- */
+const OPT_RISK=[['','Da classificare'],['vietato','Vietato'],['alto','Alto rischio'],['limitato','Rischio limitato'],['minimo','Rischio minimo']];
+const SIST_F=[
+ {k:'nome',l:'Nome del sistema',req:1},{k:'fornitore',l:'Fornitore (i)'},
+ {k:'origine',l:'Origine',t:'sel',o:['','Sviluppato internamente','Acquistato / in licenza','Fornito dalla casa costruttrice','Servizio online / IA generativa']},
+ {k:'finalita',l:'Finalità (ii)',t:'ta'},{k:'funzione',l:'Funzione utilizzatrice (ii)'},{k:'sede',l:'Sede / unità locale (ii)'},
+ {k:'dati',l:'Dati trattati (iii)',t:'ta'},{k:'rischio',l:'Classificazione di rischio (iv)',t:'sel',o:OPT_RISK},
+ {k:'misure',l:'Misure di sicurezza e di sorveglianza umana (v)',t:'ta'},{k:'supervisore',l:'Soggetto responsabile della supervisione (vi)'},
+ {k:'autorizzatoDa',l:'Autorizzato per iscritto da',t:'sel',o:['','Presidente','Amministratore Delegato']},{k:'dataAut',l:'Data autorizzazione',t:'date'},
+ {k:'stato',l:'Stato',t:'sel',o:['Attivo','Sospeso','Dismesso']},{k:'note',l:'Note',t:'ta'}];
+const RICH_F=[
+ {h:'1 · Richiesta del Responsabile di funzione'},
+ {k:'data',l:'Data richiesta',t:'date'},{k:'richiedente',l:'Richiedente (nome e ruolo)',req:1},{k:'funzione',l:'Funzione'},
+ {k:'nome',l:'Sistema richiesto',req:1},{k:'fornitore',l:'Fornitore'},{k:'terzo',l:'Fornito da terzi (si applica la Procedura n. 5)',t:'chk'},
+ {k:'finalita',l:'Finalità',t:'ta'},{k:'dati',l:'Dati trattati',t:'ta'},{k:'utenti',l:'Utenti'},
+ {h:'2 · Valutazione preliminare — Referente IA e Ufficio Legale'},
+ {k:'rischio',l:'Classificazione di rischio',t:'sel',o:OPT_RISK},
+ {k:'doc_conf',l:'Dichiarazione di conformità del fornitore verificata',t:'chk'},{k:'doc_istr',l:'Istruzioni d\'uso verificate',t:'chk'},{k:'doc_cyber',l:'Misure di cibersicurezza e resilienza verificate',t:'chk'},
+ {k:'dpia',l:'Valutazione d\'impatto privacy',t:'sel',o:['','Necessaria — da fare','Necessaria — svolta','Non necessaria']},
+ {k:'sorveglianza',l:'Misure di sorveglianza umana richieste',t:'ta'},{k:'legaleOk',l:'Valutazione condivisa con l\'Ufficio Legale',t:'chk'},
+ {h:'3 · Contratto (solo fornitori terzi)'},
+ {k:'c_aiact',l:'Garanzie di conformità al Reg. (UE) 2024/1689',t:'chk'},{k:'c_vuln',l:'Obbligo di comunicare vulnerabilità, incidenti e aggiornamenti',t:'chk'},{k:'c_231',l:'Clausola 231 con diritto di risoluzione o recesso',t:'chk'},
+ {h:'4 · Autorizzazione scritta'},
+ {k:'autRuolo',l:'Autorizza',t:'sel',o:['','Presidente','Amministratore Delegato']},{k:'autNome',l:'Nome di chi autorizza'},{k:'dataAut',l:'Data autorizzazione',t:'date'},
+ {k:'esito',l:'Esito',t:'sel',o:['In corso','Autorizzata','Respinta']}];
+const TIPI=['Malfunzionamento','Output anomalo','Sospetta alterazione o manomissione','Accesso non autorizzato','Uso di sistema non autorizzato','Contenuto IA senza consenso o contestato','Richiesta, ispezione o iniziativa di autorità','Altra violazione della procedura'];
+const SEGN_F=()=>[
+ {k:'data',l:'Data',t:'date'},{k:'tipo',l:'Tipo',t:'sel',o:TIPI},
+ {k:'sistema',l:'Sistema coinvolto',t:'sel',o:['',...S.sistemi.map(s=>s.nome),'Non censito / altro']},
+ {k:'descrizione',l:'Descrizione',t:'ta',req:1},{k:'segnalante',l:'Segnalato da'},
+ {k:'sospeso',l:'Sospensione dell\'uso disposta (4.4 e-i)',t:'chk'},{k:'infoVertici',l:'Informati Presidente o Amministratore Delegato (4.4 e-ii)',t:'chk'},
+ {k:'infoOdv',l:'Comunicato per iscritto all\'OdV',t:'chk'},{k:'dataOdv',l:'Data comunicazione OdV',t:'date'},
+ {k:'azioni',l:'Azioni intraprese',t:'ta'},{k:'stato',l:'Stato',t:'sel',o:['Aperta','Chiusa']}];
+const FTIPI=['Iniziale — tutti gli utilizzatori','Specifica — supervisori umani','Specifica — Ufficio Marketing','Specifica — Ufficio HR','Specifica — capi officina e preposti tecnici'];
+const FORM_F=[{k:'data',l:'Data',t:'date',req:1},{k:'tipo',l:'Tipo',t:'sel',o:FTIPI},{k:'destinatari',l:'Destinatari / sede'},{k:'partecipanti',l:'Numero partecipanti',t:'num'},{k:'docente',l:'Docente'},{k:'presenze',l:'Presenze documentate (foglio firme)',t:'chk'},{k:'note',l:'Note',t:'ta'}];
+
+function field(f,o){
+  if(f.h)return `<h3 class="fh">${esc(f.h)}</h3>`;
+  const v=o[f.k]??'', id='f_'+f.k;
+  if(f.t==='chk')return `<label class="ck"><input type="checkbox" id="${id}" data-k="${f.k}" ${v?'checked':''}><span>${esc(f.l)}</span></label>`;
+  let inp;
+  if(f.t==='ta')inp=`<textarea id="${id}" data-k="${f.k}" rows="2">${esc(v)}</textarea>`;
+  else if(f.t==='sel')inp=`<select id="${id}" data-k="${f.k}">${f.o.map(x=>{const[a,b]=Array.isArray(x)?x:[x,x||'—'];return `<option value="${esc(a)}" ${a===v?'selected':''}>${esc(b)}</option>`}).join('')}</select>`;
+  else inp=`<input id="${id}" data-k="${f.k}" type="${f.t==='date'?'date':f.t==='num'?'number':'text'}" value="${esc(v)}">`;
+  return `<label class="fl" for="${id}"><span>${esc(f.l)}${f.req?' *':''}</span>${inp}</label>`;
+}
+function openForm(title,fields,obj,onSave,extra){
+  const m=$('#modal');
+  m.innerHTML=`<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgt"><div class="dh"><h2 id="dlgt">${esc(title)}</h2><button class="g x" data-a="close" aria-label="Chiudi">✕</button></div>
+  <form id="frm" novalidate>${extra||''}${fields.map(f=>field(f,obj)).join('')}<p class="err" id="ferr" role="alert"></p>
+  <div class="dact"><button type="submit">Salva</button><button type="button" class="g" data-a="close">Annulla</button></div></form></div>`;
+  m.hidden=false;document.body.style.overflow='hidden';
+  const first=$('input,select,textarea',m);first&&first.focus();
+  $('#frm').addEventListener('submit',e=>{
+    e.preventDefault();const o={...obj};
+    $$('[data-k]',$('#frm')).forEach(el=>{o[el.dataset.k]=el.type==='checkbox'?el.checked:el.value.trim()});
+    for(const f of fields)if(f.req&&!o[f.k]){$('#ferr').textContent='Compila: '+f.l;return}
+    const err=onSave(o);if(err){$('#ferr').textContent=err;return}
+    closeForm();
+  });
+}
+function closeForm(){const m=$('#modal');m.hidden=true;m.innerHTML='';document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#modal').hidden)closeForm()});
+
+/* ---------- analysis ---------- */
+function gaps(){
+  const g=[], st=S.settings, act=S.sistemi.filter(s=>s.stato!=='Dismesso');
+  act.filter(s=>s.rischio==='vietato').forEach(s=>g.push(['r',`“${s.nome}” è classificato vietato: va dismesso immediatamente (4.2 d).`,'registro']));
+  S.segnalazioni.filter(x=>x.stato!=='Chiusa'&&odvDue(x)&&!x.infoOdv).forEach(x=>g.push(['r',`Segnalazione “${x.tipo}” non ancora comunicata all'OdV (§5).`,'segnalazioni']));
+  act.filter(s=>s.rischio==='alto'&&!s.supervisore).forEach(s=>g.push(['r',`“${s.nome}” è ad alto rischio senza supervisore umano designato per iscritto (4.4 a).`,'registro']));
+  act.filter(s=>!s.autorizzatoDa).forEach(s=>g.push(['a',`“${s.nome}” è in uso senza autorizzazione scritta registrata (4.3 d, divieto a).`,'registro']));
+  act.filter(s=>!s.rischio).forEach(s=>g.push(['a',`“${s.nome}” non è ancora classificato per livello di rischio (4.2 a-iv).`,'registro']));
+  S.segnalazioni.filter(x=>x.stato!=='Chiusa'&&!x.infoVertici&&x.tipo!=='Richiesta, ispezione o iniziativa di autorità').forEach(x=>g.push(['a',`Segnalazione “${x.tipo}”: informare Presidente o AD (4.4 e-ii).`,'segnalazioni']));
+  S.richieste.filter(r=>stage(r).n<5&&r.esito!=='Respinta').forEach(r=>g.push(['a',`Richiesta “${r.nome}”: fase “${stage(r).l}”.`,'richieste']));
+  if(!st.adozione)g.push(['a','Imposta la data di adozione della procedura per calcolare le scadenze.','impostazioni']);
+  if(!FTIPI.some(t=>t.startsWith('Iniziale')&&S.formazione.some(f=>f.tipo===t)))g.push(['a','Formazione iniziale per tutti gli utilizzatori non ancora registrata (4.7 a-i).','formazione']);
+  return g;
+}
+const odvDue=x=>{const s=S.sistemi.find(y=>y.nome===x.sistema);return !['Malfunzionamento','Output anomalo'].includes(x.tipo)||(s&&s.rischio==='alto')};
+function stage(r){
+  if(r.esito==='Respinta')return{n:0,l:'Respinta'};
+  if(r.sistemaId)return{n:5,l:'Iscritta nel Registro'};
+  if(r.esito==='Autorizzata')return{n:4,l:'Autorizzata — da iscrivere nel Registro'};
+  if(!r.rischio||!r.legaleOk)return{n:1,l:'Valutazione preliminare'};
+  if(r.terzo&&!(r.c_aiact&&r.c_vuln&&r.c_231))return{n:2,l:'Contratto (Procedura n. 5)'};
+  return{n:3,l:'In attesa di autorizzazione'};
+}
+function deadlines(){
+  const st=S.settings, d=[];
+  if(st.adozione)d.push({l:'Censimento degli strumenti già in uso (4.2 b)',due:addD(st.adozione,15)});
+  const lastInv=S.invii.map(x=>x.data).sort().pop();
+  const base=lastInv||st.adozione;
+  if(base)d.push({l:'Verifica annuale e report a Presidente, AD e OdV (4.7 b, §5)',due:addY(base)});
+  FTIPI.forEach(t=>{const last=S.formazione.filter(f=>f.tipo===t).map(f=>f.data).sort().pop();if(last)d.push({l:'Formazione '+t.toLowerCase(),due:addY(last)})});
+  return d.sort((a,b)=>a.due<b.due?-1:1);
+}
+const dueCls=s=>{const n=daysTo(s);return n<0?'r':n<=30?'a':'ok'};
+const dueTxt=s=>{const n=daysTo(s);return n<0?`scaduta da ${-n} gg`:n===0?'oggi':`tra ${n} gg`};
+
+/* ---------- views ---------- */
+const V={};
+V.cruscotto=()=>{
+  const g=gaps(), d=deadlines(), red=g.filter(x=>x[0]==='r').length;
+  const act=S.sistemi.filter(s=>s.stato!=='Dismesso');
+  const by=['vietato','alto','limitato','minimo',''].map(k=>[k,act.filter(s=>(s.rischio||'')===k).length]);
+  const mx=Math.max(1,...by.map(x=>x[1]));
+  const sample=[...S.sistemi,...S.richieste,...S.segnalazioni,...S.formazione].some(x=>x.esempio);
+  return `${sample?`<div class="exb band"><div class="wrap"><span>Il registro contiene alcune voci di esempio per mostrarti come funziona.</span> <button class="g" data-a="clear-ex">Elimina le voci di esempio</button></div></div>`:''}
+  <section class="band"><div class="wrap dash">
+   <div class="read ${red?'alarm':''}"><div class="big">${g.length}</div><div class="bl">${g.length===1?'azione aperta':'azioni aperte'}${red?` · <b>${red} urgenti</b>`:''}</div>
+    <ul class="gl">${g.length?g.map(x=>`<li class="${x[0]}"><a href="#${x[2]}">${esc(x[1])}</a></li>`).join(''):'<li class="ok">Nessuna azione aperta. Tutto in regola.</li>'}</ul></div>
+   <div class="strips">
+    <div class="strip"><h3>Scadenze</h3>${d.length?d.map(x=>`<div class="dl ${dueCls(x.due)}"><span>${esc(x.l)}</span><b>${it(x.due)}<small>${dueTxt(x.due)}</small></b></div>`).join(''):'<p class="mute">Imposta la data di adozione in <a href="#impostazioni">Impostazioni</a>.</p>'}</div>
+    <div class="strip"><h3>Sistemi in uso per classe di rischio</h3>${by.map(([k,n])=>`<div class="bar"><span>${esc(RISK[k])}</span><i><em class="k-${k||'nd'}" style="width:${n/mx*100}%"></em></i><b>${n}</b></div>`).join('')}</div>
+    <div class="strip kpis"><div><b>${act.length}</b><span>sistemi nel Registro</span></div><div><b>${S.richieste.filter(r=>stage(r).n>0&&stage(r).n<5).length}</b><span>richieste in corso</span></div><div><b>${S.segnalazioni.filter(x=>x.stato!=='Chiusa').length}</b><span>segnalazioni aperte</span></div><div><b>${S.formazione.reduce((a,f)=>a+(+f.partecipanti||0),0)}</b><span>presenze in formazione</span></div></div>
+   </div></div></section>`;
+};
+let q='', rf='';
+V.registro=()=>`<section class="band"><div class="wrap">
+ <div class="hd"><div><h2>Registro dei sistemi di IA</h2><p class="mute">Allegato A · tenuto dal Referente IA (4.2). Un sistema si usa solo dopo l'autorizzazione scritta e l'iscrizione qui.</p></div>
+ <div class="acts"><button data-a="add-sis">Aggiungi sistema</button><button class="g" data-a="csv">Esporta CSV</button></div></div>
+ <div class="flt"><input id="q" type="search" placeholder="Cerca per nome, fornitore, funzione, sede…" value="${esc(q)}" aria-label="Cerca"><select id="rf" aria-label="Filtra per rischio"><option value="">Tutte le classi</option>${OPT_RISK.map(([a,b])=>`<option value="${a||'nd'}" ${rf===(a||'nd')?'selected':''}>${b}</option>`).join('')}</select></div>
+ <div id="rt"></div></div></section>`;
+function regTable(){
+  const L=S.sistemi.filter(s=>(!rf||(s.rischio||'nd')===rf)&&(!q||[s.nome,s.fornitore,s.funzione,s.sede,s.finalita].join(' ').toLowerCase().includes(q.toLowerCase())));
+  $('#rt').innerHTML=L.length?`<table class="stack"><thead><tr><th>Sistema</th><th>Funzione e sede</th><th>Rischio</th><th>Supervisore</th><th>Autorizzazione</th><th>Stato</th><th></th></tr></thead><tbody>${L.map(s=>`<tr>
+  <td><b>${esc(s.nome)}</b>${ex(s)}<div class="mute small">${esc(s.fornitore)}${s.finalita?' · '+esc(s.finalita):''}</div></td>
+  <td>${esc(s.funzione)}<div class="mute small">${esc(s.sede)}</div></td><td>${chip(s.rischio)}</td>
+  <td>${s.supervisore?esc(s.supervisore):s.rischio==='alto'?'<span class="warn">Da designare</span>':'—'}</td>
+  <td>${s.autorizzatoDa?esc(s.autorizzatoDa)+(s.dataAut?'<div class="mute small">'+it(s.dataAut)+'</div>':''):'<span class="warn">Mancante</span>'}</td>
+  <td>${esc(s.stato)}</td><td class="ra"><button class="g sm" data-a="edit-sis" data-id="${s.id}">Apri</button></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Nessun sistema corrisponde. Aggiungi il primo con “Aggiungi sistema”.</p>';
+}
+V.richieste=()=>`<section class="band"><div class="wrap">
+ <div class="hd"><div><h2>Richieste di nuovi sistemi</h2><p class="mute">Allegato B · chi richiede, chi valuta, chi autorizza e chi controlla devono essere persone diverse (§3).</p></div><div class="acts"><button data-a="add-ric">Nuova richiesta</button></div></div>
+ ${S.richieste.length?S.richieste.map(r=>{const s=stage(r);return `<article class="card">
+  <div class="ch"><div><h3>${esc(r.nome)}${ex(r)}</h3><p class="mute small">${esc(r.richiedente)}${r.funzione?' · '+esc(r.funzione):''}${r.data?' · '+it(r.data):''}</p></div>${chip(r.rischio)}</div>
+  <ol class="steps ${s.n===0?'no':''}">${['Richiesta','Valutazione','Contratto','Autorizzazione','Registro'].map((l,i)=>`<li class="${s.n>i?'done':s.n===i?'cur':''}">${l}</li>`).join('')}</ol>
+  <div class="cf"><span>Fase: <b>${esc(s.l)}</b></span><span class="acts">${s.n===4?`<button data-a="iscrivi" data-id="${r.id}">Iscrivi nel Registro</button>`:''}<button class="g sm" data-a="edit-ric" data-id="${r.id}">Apri</button></span></div></article>`}).join(''):'<p class="empty">Nessuna richiesta. I Responsabili di funzione presentano qui le richieste scritte.</p>'}
+ </div></section>`;
+const QS=[
+ ['v','Usa tecniche subliminali, manipolative o ingannevoli che alterano il comportamento delle persone?'],
+ ['v','Sfrutta vulnerabilità dovute a età, disabilità o situazione sociale o economica?'],
+ ['v','Attribuisce punteggi sociali alle persone in base a comportamenti o caratteristiche personali?'],
+ ['v','Riconosce le emozioni dei lavoratori sul luogo di lavoro (salvo motivi medici o di sicurezza)?'],
+ ['v','Deduce da dati biometrici razza, opinioni politiche, appartenenza sindacale, convinzioni o orientamento sessuale?'],
+ ['v','Crea o amplia banche dati di riconoscimento facciale raccogliendo immagini in modo non mirato?'],
+ ['a','Serve per selezione, valutazione, promozione, cessazione o monitoraggio del personale?'],
+ ['a','È un componente di sicurezza nella diagnostica o nella riparazione dei veicoli?'],
+ ['a','Valuta l\'affidabilità creditizia di persone fisiche (es. pratiche di finanziamento o noleggio)?'],
+ ['a','Identifica le persone tramite dati biometrici a distanza (es. videosorveglianza con riconoscimento)?'],
+ ['l','Dialoga direttamente con persone (chatbot, assistente vocale)?'],
+ ['l','Genera o modifica immagini, video, voci o testi destinati a clienti o al pubblico?'],
+ ['p','Tratta dati personali di clienti, candidati o dipendenti?']];
+let QA={};
+const OUT={vietato:['Non utilizzabile','Il sistema rientra tra le pratiche vietate: non può essere introdotto e, se già in uso, va dismesso immediatamente (4.2 d). Informa Presidente o AD e l\'OdV.'],
+ alto:['Alto rischio','Prima dell\'uso: autorizzazione scritta, supervisore umano designato per iscritto con potere di correggere o fermare il sistema (4.4 a), conservazione dei log, formazione specifica. Nelle aree HR e officina valgono le verifiche dei punti 4.4 c e 4.4 d.'],
+ limitato:['Rischio limitato','Obblighi di trasparenza: le persone devono sapere che interagiscono con un\'IA e i contenuti generati vanno resi riconoscibili (4.5 c). I contenuti con persone reali richiedono consenso scritto (Allegato D) e approvazione (Allegato C).'],
+ minimo:['Rischio minimo','Iscrizione nel Registro, uso solo con account aziendali autorizzati e verifica umana dell\'output (4.6). Restano fermi i divieti del par. 3.']};
+function cls(){const ans=t=>QS.some((x,i)=>x[0]===t&&QA[i]===1);return ans('v')?'vietato':ans('a')?'alto':ans('l')?'limitato':'minimo'}
+V.classifica=()=>`<section class="band"><div class="wrap cl">
+ <div><h2>Classifica il rischio</h2><p class="mute">Rispondi per il sistema che stai valutando. Il risultato è un orientamento basato sul Reg. (UE) 2024/1689 e sul punto 4.2 c della procedura: la classificazione finale va condivisa con l'Ufficio Legale.</p>
+ <form id="qz">${[['v','Pratiche vietate (art. 5 AI Act)'],['a','Alto rischio'],['l','Trasparenza'],['p','Dati personali']].map(([t,h])=>`<fieldset><legend>${h}</legend>${QS.map((x,i)=>x[0]!==t?'':`<div class="qq"><span>${esc(x[1])}</span><span class="yn"><label><input type="radio" name="q${i}" value="1" ${QA[i]===1?'checked':''}> Sì</label><label><input type="radio" name="q${i}" value="0" ${QA[i]===0?'checked':''}> No</label></span></div>`).join('')}</fieldset>`).join('')}</form></div>
+ <aside class="res" id="res"></aside></div></section>`;
+function drawRes(){const c=cls(),[t,d]=OUT[c],n=Object.keys(QA).length;
+ $('#res').innerHTML=`<div class="rk k-${c}"><small>${n}/${QS.length} risposte</small><b>${t}</b></div><p>${esc(d)}</p>${QA[12]===1?'<p class="warn">Tratta dati personali: valuta la DPIA (4.3 b-iii) e ricorda il divieto di inserire dati personali in strumenti non autorizzati (divieto g).</p>':''}<div class="acts"><button data-a="ric-from-q">Apri una richiesta con questa classe</button><button class="g" data-a="reset-q">Ricomincia</button></div>`}
+V.segnalazioni=()=>`<section class="band"><div class="wrap">
+ <div class="hd"><div><h2>Segnalazioni e flussi verso l'OdV</h2><p class="mute">Anomalie, sospette alterazioni, accessi non autorizzati e violazioni (4.4 e, §5). Le voci in rosso vanno comunicate tempestivamente all'OdV per iscritto.</p></div><div class="acts"><button data-a="add-seg">Nuova segnalazione</button></div></div>
+ ${S.segnalazioni.length?`<table class="stack"><thead><tr><th>Data</th><th>Tipo e sistema</th><th>Sospensione</th><th>Vertici</th><th>OdV</th><th>Stato</th><th></th></tr></thead><tbody>${S.segnalazioni.slice().sort((a,b)=>(b.data||'')>(a.data||'')?1:-1).map(x=>`<tr><td>${it(x.data)}</td><td><b>${esc(x.tipo)}</b>${ex(x)}<div class="mute small">${esc(x.sistema||'—')}</div></td><td>${x.sospeso?'Disposta':'—'}</td><td>${x.infoVertici?'Informati':'—'}</td><td>${x.infoOdv?'Comunicata'+(x.dataOdv?' '+it(x.dataOdv):''):odvDue(x)?'<span class="warn">Da comunicare</span>':'—'}</td><td>${esc(x.stato)}</td><td class="ra"><button class="g sm" data-a="edit-seg" data-id="${x.id}">Apri</button></td></tr>`).join('')}</tbody></table>`:'<p class="empty">Nessuna segnalazione registrata.</p>'}
+ </div></section>`;
+V.formazione=()=>`<section class="band"><div class="wrap">
+ <div class="hd"><div><h2>Formazione</h2><p class="mute">Organizzata con l'Ufficio HR, ripetuta almeno ogni anno, presenze documentate (4.7 a).</p></div><div class="acts"><button data-a="add-for">Registra sessione</button></div></div>
+ <div class="cov">${FTIPI.map(t=>{const last=S.formazione.filter(f=>f.tipo===t).map(f=>f.data).sort().pop();return `<div class="cv ${last?dueCls(addY(last)):'r'}"><span>${esc(t)}</span><b>${last?'Prossima entro '+it(addY(last)):'Mai svolta'}</b></div>`}).join('')}</div>
+ ${S.formazione.length?`<table class="stack"><thead><tr><th>Data</th><th>Tipo</th><th>Destinatari</th><th class="n">Partecipanti</th><th>Presenze</th><th></th></tr></thead><tbody>${S.formazione.slice().sort((a,b)=>b.data>a.data?1:-1).map(f=>`<tr><td>${it(f.data)}</td><td>${esc(f.tipo)}</td><td>${esc(f.destinatari)}</td><td class="n">${esc(f.partecipanti)}</td><td>${f.presenze?'Documentate':'<span class="warn">Mancanti</span>'}</td><td class="ra"><button class="g sm" data-a="edit-for" data-id="${f.id}">Apri</button></td></tr>`).join('')}</tbody></table>`:''}
+ </div></section>`;
+let anno=new Date().getFullYear();
+function repText(){
+  const y=String(anno), inY=s=>(s||'').startsWith(y), st=S.settings, act=S.sistemi.filter(s=>s.stato!=='Dismesso');
+  const cnt=k=>act.filter(s=>(s.rischio||'')===k).length, alti=act.filter(s=>s.rischio==='alto');
+  const R=S.richieste.filter(r=>inY(r.data)||!r.data), G=S.segnalazioni.filter(x=>inY(x.data)), F=S.formazione.filter(f=>inY(f.data));
+  const L=[];
+  L.push(`REPORT ANNUALE DEL REFERENTE IA — ANNO ${y}`,`Bonera S.p.A. · Procedura n. 12 “Utilizzo strumenti di intelligenza artificiale”, par. 4.7 b e par. 5`,`Destinatari: Presidente del CdA${st.presidente?' ('+st.presidente+')':''}, Amministratore Delegato${st.ad?' ('+st.ad+')':''}, Organismo di Vigilanza`,`Redatto da: ${st.referente||'Referente IA'} · Data: ${it(today())}`,'');
+  L.push('1. REGISTRO DEI SISTEMI DI IA (Allegato A)',`Sistemi in uso: ${act.length} — vietati ${cnt('vietato')}, alto rischio ${cnt('alto')}, rischio limitato ${cnt('limitato')}, rischio minimo ${cnt('minimo')}, da classificare ${cnt('')}.`);
+  act.forEach(s=>L.push(`- ${s.nome} · ${s.fornitore||'fornitore n.d.'} · ${RISK[s.rischio||'']} · ${s.funzione||''}${s.sede?', '+s.sede:''} · supervisore: ${s.supervisore||'—'} · autorizzato: ${s.autorizzatoDa?s.autorizzatoDa+(s.dataAut?' il '+it(s.dataAut):''):'NO'} · ${s.stato}`));
+  L.push('','2. MISURE DI SICUREZZA E SORVEGLIANZA UMANA',`Sistemi ad alto rischio con supervisore designato: ${alti.filter(s=>s.supervisore).length} su ${alti.length}.`,`Sistemi in uso con autorizzazione scritta registrata: ${act.filter(s=>s.autorizzatoDa).length} su ${act.length}.`);
+  L.push('','3. RICHIESTE DI NUOVI SISTEMI (Allegato B)',`Richieste: ${R.length} — iscritte nel Registro ${R.filter(r=>r.sistemaId).length}, autorizzate da iscrivere ${R.filter(r=>stage(r).n===4).length}, respinte ${R.filter(r=>r.esito==='Respinta').length}, in corso ${R.filter(r=>stage(r).n>0&&stage(r).n<4).length}.`);
+  L.push('','4. SEGNALAZIONI E COMUNICAZIONI ALL\'ODV',`Segnalazioni nell'anno: ${G.length}; comunicate all'OdV: ${G.filter(x=>x.infoOdv).length}; sospensioni disposte: ${G.filter(x=>x.sospeso).length}; ancora aperte: ${G.filter(x=>x.stato!=='Chiusa').length}.`);
+  G.forEach(x=>L.push(`- ${it(x.data)} · ${x.tipo} · ${x.sistema||'—'} · ${x.stato}${x.azioni?' · azioni: '+x.azioni:''}`));
+  L.push('','5. FORMAZIONE',`Sessioni nell'anno: ${F.length}; presenze complessive: ${F.reduce((a,f)=>a+(+f.partecipanti||0),0)}; sessioni con presenze documentate: ${F.filter(f=>f.presenze).length}.`);
+  F.forEach(f=>L.push(`- ${it(f.data)} · ${f.tipo} · ${f.destinatari||''} · ${f.partecipanti||0} partecipanti`));
+  const g=gaps().filter(x=>x[2]!=='impostazioni');
+  L.push('','6. SCOSTAMENTI DALLA PROCEDURA E RELATIVE RAGIONI');
+  g.length?g.forEach(x=>L.push('- '+x[1])):L.push('- Nessuno scostamento rilevato.');
+  if((S.note||{})[y])L.push('',S.note[y]);
+  L.push('','7. ALLEGATI','- Registro dei sistemi di IA (Allegato A)','- Registro dei contenuti IA pubblicati (a cura dell\'Ufficio Marketing, par. 4.5 e)');
+  return L.join('\n');
+}
+V.report=()=>{const ys=[...new Set([new Date().getFullYear(),...[...S.richieste,...S.segnalazioni,...S.formazione,...S.invii].map(x=>+(x.data||'').slice(0,4)).filter(Boolean)])].sort((a,b)=>b-a);
+ return `<section class="band"><div class="wrap">
+ <div class="hd"><div><h2>Report annuale</h2><p class="mute">Verifica del Registro e delle misure di sicurezza e sorveglianza, da trasmettere a Presidente, AD e OdV (4.7 b, §5). Il testo si compone dai dati dell'app.</p></div>
+ <div class="acts"><select id="anno" aria-label="Anno">${ys.map(y=>`<option ${y===anno?'selected':''}>${y}</option>`).join('')}</select><button data-a="copy-rep">Copia testo</button>${dl?'<button class="g" data-a="dl-rep">Scarica .txt</button>':''}</div></div>
+ <label class="fl"><span>Note sugli scostamenti e relative ragioni (compaiono nel punto 6)</span><textarea id="rnote" rows="3">${esc((S.note||{})[anno]||'')}</textarea></label><div class="acts"><button class="g" data-a="save-note">Salva note</button><button class="g" data-a="invio">Registra la trasmissione di oggi</button></div>
+ ${S.invii.length?`<p class="mute small">Trasmissioni registrate: ${S.invii.map(x=>it(x.data)).join(', ')}</p>`:''}
+ <pre class="rep" id="rep"></pre></div></section>`};
+V.procedura=()=>`<section class="band"><div class="wrap proc">
+ <div><h2>La procedura in una pagina</h2><p class="mute">Promemoria della bozza del 27.11.2026. In caso di dubbio fa fede il testo adottato.</p>
+ <h3>Separazione dei ruoli (§3)</h3><table><tbody><tr><td>Richiede</td><td>Responsabile di funzione</td></tr><tr><td>Valuta</td><td>Referente IA e Ufficio Legale</td></tr><tr><td>Autorizza</td><td>Presidente o Amministratore Delegato (se uno è il richiedente, autorizza l'altro)</td></tr><tr><td>Controlla</td><td>Referente IA e OdV</td></tr></tbody></table>
+ <h3>Cosa fa il Referente IA</h3><ul><li>Tiene il Registro dei sistemi di IA (4.2)</li><li>Istruisce le richieste di nuovi strumenti con l'Ufficio Legale (4.3)</li><li>Designa per iscritto il supervisore umano dei sistemi ad alto rischio (4.4 a)</li><li>Riceve le segnalazioni, può sospendere un sistema, informa vertici e OdV (4.4 e)</li><li>Organizza la formazione con l'Ufficio HR (4.7 a)</li><li>Fa la verifica annuale e il report (4.7 b)</li></ul>
+ <h3>Sempre ad alto rischio (4.2 c)</h3><ul><li>Selezione, valutazione, promozione o cessazione dei rapporti di lavoro</li><li>Componenti di sicurezza nella diagnostica e riparazione dei veicoli</li></ul></div>
+ <div><h3>È vietato (§3)</h3><ol class="div" type="a">
+ <li>Usare sistemi non censiti e non autorizzati, o installare software ed estensioni di IA non autorizzati</li><li>Disattivare o aggirare misure di sicurezza, controlli o sorveglianza umana</li><li>Alterare sistemi, parametri, modelli o dati di addestramento senza autorizzazione (anche data poisoning)</li><li>Creare o diffondere immagini, video o voci di persone reali con IA senza consenso scritto e approvazione (4.5)</li><li>Usare contenuti sintetici per denigrare o ingannare su fatti, prodotti o persone</li><li>Usare IA per notizie false o operazioni che incidono su prezzi o affidamento del pubblico</li><li>Inserire in strumenti esterni dati personali, riservati o credenziali, se il sistema non è autorizzato a farlo</li><li>Usare output di IA per comunicazioni sociali, documenti contabili o dichiarazioni a enti pubblici senza verifica umana</li><li>Riconsegnare un veicolo su diagnosi o intervento suggeriti dall'IA senza verifica e firma del tecnico responsabile</li></ol>
+ <h3>Comunicare subito all'OdV (§5)</h3><ul><li>Incidenti, malfunzionamenti o alterazioni di sistemi ad alto rischio</li><li>Uso di sistemi non autorizzati</li><li>Contenuti IA diffusi senza consenso o contestati</li><li>Richieste, ispezioni o iniziative di autorità</li></ul></div></div></section>`;
+V.impostazioni=()=>{const s=S.settings;return `<section class="band"><div class="wrap"><h2>Impostazioni</h2>
+ <form id="set" class="grid2">${[['adozione','Data di adozione della procedura','date'],['referente','Referente IA (nome)'],['legale','Referente Ufficio Legale'],['presidente','Presidente del CdA'],['ad','Amministratore Delegato']].map(([k,l,t])=>`<label class="fl"><span>${l}</span><input data-s="${k}" type="${t||'text'}" value="${esc(s[k])}"></label>`).join('')}<div class="acts"><button type="submit">Salva impostazioni</button></div></form>
+ <h3 class="fh">Copia di sicurezza</h3><p class="mute">Conserva periodicamente una copia dei dati, ad esempio insieme alla documentazione del par. 4.8.</p>
+ <div class="acts"><button class="g" data-a="copy-json">Copia i dati (JSON)</button>${dl?'<button class="g" data-a="dl-json">Scarica i dati (JSON)</button>':''}</div>
+ <label class="fl"><span>Ripristina da una copia: incolla il JSON o scegli il file</span><textarea id="imp" rows="3"></textarea></label><input type="file" id="impf" accept=".json,application/json" aria-label="File JSON"><div class="acts"><button class="r" data-a="import">Sostituisci i dati con la copia</button></div>
+ </div></section>`};
+
+/* ---------- router ---------- */
+const ROUTES=Object.keys(V);
+function route(){const h=location.hash.slice(1);return ROUTES.includes(h)?h:'cruscotto'}
+function render(){
+  const r=route();
+  $$('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+r));
+  $('#view').innerHTML=V[r]();
+  if(r==='registro')regTable();
+  if(r==='classifica')drawRes();
+  if(r==='report')$('#rep').textContent=repText();
+}
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+try{const t=sessionStorage.getItem('ria-tab');if(t&&!location.hash){history.replaceState(null,'',t)}}catch(e){}
+
+/* ---------- actions ---------- */
+const find=(arr,id)=>S[arr].find(x=>x.id===id);
+function upsert(arr,o){const i=S[arr].findIndex(x=>x.id===o.id);if(i<0)S[arr].push(o);else S[arr][i]=o}
+const del=(arr,id)=>`<div class="delrow"><button type="button" class="g sm" data-a="del" data-arr="${arr}" data-id="${id}">Elimina questa voce</button></div>`;
+function sisForm(o){openForm(o.id?'Sistema di IA':'Nuovo sistema di IA',SIST_F,o,v=>{
+  if(v.rischio==='vietato'&&v.stato==='Attivo')return 'Un sistema vietato non può restare attivo: imposta lo stato a Dismesso (4.2 d).';
+  v.id=v.id||uid('s');v.esempio=false;upsert('sistemi',v);save('Registro aggiornato')},o.id?del('sistemi',o.id):'')}
+function ricForm(o){openForm(o.id?'Richiesta sistema IA':'Nuova richiesta sistema IA',RICH_F,o,v=>{
+  if(v.esito==='Autorizzata'){
+    if(v.rischio==='vietato')return 'Un sistema vietato non può essere autorizzato.';
+    if(!v.rischio||!v.legaleOk)return 'Completa prima la valutazione preliminare con l\'Ufficio Legale.';
+    if(v.terzo&&!(v.c_aiact&&v.c_vuln&&v.c_231))return 'Il contratto con il fornitore deve contenere le tre clausole del punto 4.3 c.';
+    if(!v.autRuolo||!v.autNome||!v.dataAut)return 'Indica chi autorizza, il nome e la data.';
+    const n=x=>x.toLowerCase().replace(/\s+/g,' ').trim();
+    if(n(v.richiedente).includes(n(v.autNome))||n(v.autNome).includes(n(v.richiedente)))return 'Chi richiede non può autorizzare: deve autorizzare l\'altro tra Presidente e AD (4.3 d).';
+  }
+  v.id=v.id||uid('r');v.esempio=false;upsert('richieste',v);save('Richiesta salvata')},o.id?del('richieste',o.id):'')}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,id=b.dataset.id;
+  if(a==='close')return closeForm();
+  if(a==='add-sis')return sisForm({stato:'Attivo'});
+  if(a==='edit-sis')return sisForm({...find('sistemi',id)});
+  if(a==='add-ric')return ricForm({data:today(),esito:'In corso',terzo:true});
+  if(a==='edit-ric')return ricForm({...find('richieste',id)});
+  if(a==='ric-from-q'){location.hash='#richieste';return ricForm({data:today(),esito:'In corso',terzo:true,rischio:cls()})}
+  if(a==='reset-q'){QA={};render();return}
+  if(a==='iscrivi'){const r=find('richieste',id),sid=uid('s');
+    S.sistemi.push({id:sid,nome:r.nome,fornitore:r.fornitore,origine:r.terzo?'Acquistato / in licenza':'Sviluppato internamente',finalita:r.finalita,funzione:r.funzione,sede:'',dati:r.dati,rischio:r.rischio,misure:r.sorveglianza,supervisore:'',autorizzatoDa:r.autRuolo,dataAut:r.dataAut,stato:'Attivo',note:'Da richiesta del '+it(r.data)});
+    r.sistemaId=sid;save('Sistema iscritto nel Registro');return}
+  if(a==='add-seg')return openForm('Nuova segnalazione',SEGN_F(),{data:today(),stato:'Aperta',tipo:TIPI[0]},v=>{v.id=uid('g');upsert('segnalazioni',v);save('Segnalazione registrata')});
+  if(a==='edit-seg')return openForm('Segnalazione',SEGN_F(),{...find('segnalazioni',id)},v=>{v.esempio=false;upsert('segnalazioni',v);save('Segnalazione aggiornata')},del('segnalazioni',id));
+  if(a==='add-for')return openForm('Sessione di formazione',FORM_F,{data:today(),tipo:FTIPI[0]},v=>{v.id=uid('f');upsert('formazione',v);save('Sessione registrata')});
+  if(a==='edit-for')return openForm('Sessione di formazione',FORM_F,{...find('formazione',id)},v=>{upsert('formazione',v);save('Sessione aggiornata')},del('formazione',id));
+  if(a==='del'){if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Conferma eliminazione';b.classList.add('r');return}
+    S[b.dataset.arr]=S[b.dataset.arr].filter(x=>x.id!==id);closeForm();save('Voce eliminata');return}
+  if(a==='clear-ex'){['sistemi','richieste','segnalazioni','formazione'].forEach(k=>S[k]=S[k].filter(x=>!x.esempio));save('Voci di esempio eliminate');return}
+  if(a==='csv')return csv();
+  if(a==='copy-rep')return copy(repText());
+  if(a==='dl-rep')return down(`Report Referente IA ${anno}.txt`,repText());
+  if(a==='save-note'){S.note=S.note||{};S.note[anno]=$('#rnote').value.trim();save('Note salvate');return}
+  if(a==='invio'){S.invii.push({data:today(),anno});save('Trasmissione registrata: la prossima scadenza è tra un anno');return}
+  if(a==='copy-json')return copy(JSON.stringify(S,null,1));
+  if(a==='dl-json')return down(`Referente IA dati ${today()}.json`,JSON.stringify(S,null,1));
+  if(a==='import'){try{const o=JSON.parse($('#imp').value);if(!o||!Array.isArray(o.sistemi))throw 0;
+    if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confermi? I dati attuali saranno sostituiti';return}
+    S={settings:{},sistemi:[],richieste:[],segnalazioni:[],formazione:[],invii:[],note:{},...o};save('Dati ripristinati')}catch(x){toast('Il testo incollato non è una copia valida')}}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){q=e.target.value;regTable()}
+  if(e.target.closest&&e.target.closest('#qz')&&e.target.type==='radio'){QA[+e.target.name.slice(1)]=+e.target.value;drawRes()}
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='rf'){rf=e.target.value;regTable()}
+  if(e.target.id==='anno'){anno=+e.target.value;render()}
+  if(e.target.id==='impf'&&e.target.files[0]){e.target.files[0].text().then(t=>{$('#imp').value=t})}
+});
+document.addEventListener('submit',e=>{if(e.target.id==='set'){e.preventDefault();$$('[data-s]',e.target).forEach(i=>S.settings[i.dataset.s]=i.value.trim());save('Impostazioni salvate')}});
+async function copy(t){try{await navigator.clipboard.writeText(t);toast('Copiato negli appunti')}catch(e){toast('Copia non consentita qui: seleziona il testo e copialo a mano')}}
+async function down(fn,data){if(!dl)return;try{await dl.save({filename:fn,data});toast('File salvato')}catch(e){if(e&&e.code!=='declined')toast('Download non disponibile')}}
+function csv(){
+  const cols=SIST_F.map(f=>[f.k,f.l]),c=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const t='﻿'+cols.map(x=>c(x[1])).join(';')+'\n'+S.sistemi.map(s=>cols.map(([k])=>c(k==='rischio'?RISK[s[k]||'']:s[k])).join(';')).join('\n');
+  if(dl)down(`Registro sistemi IA ${today()}.csv`,t);else copy(t);
+}
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document.body,{childList:true,subtree:true});
+render();
+}
+</script>
+
+</body></html>
